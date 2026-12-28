@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>📜 Radar Bíblia & História (≤30d) — 28/12/2026 às 21:55h UTC</title>
+<style>
+  :root{--bg:#0c0b10;--surface:#16141f;--surface2:#201d2e;--accent:#d97706;--accent2:#fbbf24;
+    --gold:#f59e0b;--text:#f1f5f9;--muted:#94a3b8;--border:#2e2a40;--green:#10b981;
+    --opp-high:#10b981;--opp-mid:#f59e0b;--opp-low:#ef4444;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;}
+  .header{background:linear-gradient(135deg,#2a1810 0%,#141224 55%,#1e1b4b 100%);
+    padding:2.5rem 2rem;text-align:center;border-bottom:1px solid var(--border);}
+  .header h1{font-size:2.2rem;font-weight:800;background:linear-gradient(90deg,#fbbf24,#f59e0b,#fde68a);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .header p{color:var(--muted);margin-top:.4rem;font-size:.95rem;}
+  .run-date{display:inline-block;margin-top:.8rem;padding:.3rem 1rem;
+    background:rgba(0,0,0,.35);border:1px solid var(--accent);border-radius:999px;font-size:.85rem;color:#fbbf24;}
+  .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1rem;padding:2rem;max-width:1360px;margin:0 auto;}
+  .sum-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:1.2rem;text-align:center;}
+  .sum-card .val{font-size:1.9rem;font-weight:800;color:var(--accent2);}
+  .sum-card .lbl{font-size:.78rem;color:var(--muted);margin-top:.2rem;}
+  .section{max-width:1360px;margin:0 auto;padding:1rem 2rem 2rem;}
+  .section h2{font-size:1.25rem;font-weight:700;margin-bottom:1.2rem;padding-bottom:.6rem;
+    border-bottom:2px solid var(--border);}
+  .lang-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:1.5rem;}
+  .lang-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem;}
+  .lang-title{font-size:1.1rem;font-weight:700;margin-bottom:.8rem;}
+  .lang-stat{display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--border);font-size:.85rem;}
+  .lang-stat:last-child{border-bottom:none;}
+  .lang-val{font-weight:700;color:var(--accent2);}
+  .opp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem;}
+  .opp-card{background:var(--surface);border-radius:14px;padding:1.4rem;position:relative;overflow:hidden;}
+  .opp-card.high{border:2px solid var(--opp-high);}
+  .opp-card.mid{border:2px solid var(--opp-mid);}
+  .opp-card.low{border:2px solid var(--opp-low);}
+  .opp-score-badge{position:absolute;top:1rem;right:1rem;width:52px;height:52px;
+    border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;}
+  .high .opp-score-badge{background:rgba(16,185,129,.15);color:var(--opp-high);border:2px solid var(--opp-high);}
+  .mid  .opp-score-badge{background:rgba(245,158,11,.15);color:var(--opp-mid); border:2px solid var(--opp-mid);}
+  .low  .opp-score-badge{background:rgba(239,68,68,.15); color:var(--opp-low); border:2px solid var(--opp-low);}
+  .opp-niche{font-size:1.05rem;font-weight:800;margin-bottom:.3rem;padding-right:3.5rem;}
+  .opp-label{display:inline-block;padding:.15rem .6rem;border-radius:999px;font-size:.72rem;font-weight:700;margin-bottom:.8rem;}
+  .high .opp-label{background:rgba(16,185,129,.15);color:var(--opp-high);}
+  .mid  .opp-label{background:rgba(245,158,11,.15);color:var(--opp-mid);}
+  .low  .opp-label{background:rgba(239,68,68,.15); color:var(--opp-low);}
+  .opp-row{display:flex;justify-content:space-between;font-size:.82rem;padding:.25rem 0;border-bottom:1px solid var(--border);}
+  .opp-row:last-child{border:none;}
+  .opp-key{color:var(--muted);}
+  .opp-val{font-weight:600;}
+  .opp-format{margin-top:.8rem;font-size:.8rem;color:var(--muted);background:var(--surface2);padding:.5rem .8rem;border-radius:8px;}
+  .opp-lang-bar{margin-top:.8rem;}
+  .opp-lang-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem;font-size:.78rem;}
+  .opp-bar-bg{flex:1;background:var(--surface2);border-radius:999px;height:6px;overflow:hidden;}
+  .opp-bar-fill{height:100%;border-radius:999px;background:var(--accent2);}
+  .niche-grid{display:flex;flex-direction:column;gap:.7rem;}
+  .niche-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:1rem 1.2rem;display:flex;align-items:flex-start;gap:1rem;transition:border-color .2s;}
+  .niche-card:hover{border-color:var(--accent);}
+  .niche-card.top{border-color:var(--gold);background:linear-gradient(135deg,#16141f,#231c0f);}
+  .niche-rank{font-size:1.7rem;min-width:2.4rem;text-align:center;}
+  .niche-name{font-size:1rem;font-weight:700;margin-bottom:.4rem;}
+  .niche-stats{display:flex;flex-wrap:wrap;gap:.35rem;}
+  .pill{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:.18rem .6rem;font-size:.78rem;color:var(--muted);}
+  .pill.v{color:var(--accent2);border-color:var(--accent2);}
+  .pill.s{color:var(--green);border-color:var(--green);}
+  .lang-pills{display:flex;gap:.3rem;margin-top:.4rem;flex-wrap:wrap;}
+  .lang-pill{border-radius:999px;padding:.15rem .5rem;font-size:.72rem;font-weight:600;background:rgba(255,255,255,.07);}
+  .top-hint{margin-top:.4rem;font-size:.78rem;color:var(--muted);}
+  .top-hint a{color:var(--accent2);text-decoration:none;}
+  .table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:.86rem;}
+  th{background:var(--surface2);padding:.75rem 1rem;text-align:left;font-weight:600;color:var(--muted);white-space:nowrap;}
+  td{padding:.7rem 1rem;border-top:1px solid var(--border);vertical-align:middle;}
+  tr:hover td{background:rgba(217,119,6,.06);}
+  .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;}
+  .spd{color:var(--green);}
+  .rk{text-align:center;font-weight:800;color:var(--accent2);font-size:1.05rem;}
+  .thumb{width:84px;height:47px;object-fit:cover;border-radius:4px;margin-right:.5rem;vertical-align:middle;}
+  .vlink{color:var(--text);text-decoration:none;display:flex;align-items:center;gap:.4rem;}
+  .vlink:hover{color:var(--accent2);}
+  .clink{color:var(--accent2);text-decoration:none;font-weight:600;}
+  .clink:hover{text-decoration:underline;}
+  .cage{font-size:.73rem;color:var(--muted);}
+  .nbadge{background:rgba(217,119,6,.15);border:1px solid var(--accent);color:#fde68a;border-radius:999px;padding:.13rem .55rem;font-size:.73rem;white-space:nowrap;}
+  .out-badge{border-radius:999px;padding:.15rem .55rem;font-size:.76rem;font-weight:700;background:var(--surface2);border:1px solid var(--border);white-space:nowrap;}
+  .out-badge.good{color:#f59e0b;border-color:#f59e0b;background:rgba(245,158,11,.12);}
+  .out-badge.hot{color:#10b981;border-color:#10b981;background:rgba(16,185,129,.15);}
+  .age-pill{background:rgba(251,191,36,.12);color:#fbbf24;border-radius:999px;padding:.12rem .5rem;font-size:.75rem;font-weight:600;white-space:nowrap;}
+  .footer{text-align:center;padding:2rem;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);margin-top:2rem;}
+  @media(max-width:600px){.header h1{font-size:1.5rem;}.section{padding:1rem;}.thumb{display:none;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>📜 Radar Bíblia — Mistérios, Jesus & Provas Históricas</h1>
+  <p>Arqueologia Bíblica · Jesus Histórico · Livros Ocultos · Profecias · Enigmas | 🇧🇷 + 🇺🇸 + 🇪🇸</p>
+  <p style="font-size:.82rem">Canal ≤ 180d · Vídeo ≤ 30d · ≥ 8 min · ≥ 15K views · ≥ 500/dia · Sem orações/louvores/podcasts/vlogs</p>
+  <div class="run-date">📅 28/12/2026 às 21:55h UTC</div>
+</div>
+
+<div class="summary">
+  <div class="sum-card"><div class="val">7</div><div class="lbl">Vídeos encontrados (≤ 30d)</div></div>
+  <div class="sum-card"><div class="val">6</div><div class="lbl">Canais jovens (≤ 180d)</div></div>
+  <div class="sum-card"><div class="val">5</div><div class="lbl">Outliers (≥ 2x inscritos)</div></div>
+  <div class="sum-card"><div class="val">433K</div><div class="lbl">Views totais</div></div>
+  <div class="sum-card"><div class="val">2</div><div class="lbl">Subnichos ativos</div></div>
+</div>
+
+<div class="section">
+  <h2>🌍 Comparativo 🇧🇷 PT vs 🇺🇸 EN vs 🇪🇸 ES</h2>
+  <div class="lang-grid">
+        <div class="lang-card">
+          <div class="lang-title">Português 🇧🇷</div>
+          <div class="lang-stat"><span>Views totais</span><span class="lang-val">0</span></div>
+          <div class="lang-stat"><span>Vídeos (≤ 30d)</span><span class="lang-val">0</span></div>
+          <div class="lang-stat"><span>Canais únicos</span><span class="lang-val">0</span></div>
+          <div class="lang-stat"><span>% das views totais</span><span class="lang-val">0%</span></div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-title">English 🇺🇸</div>
+          <div class="lang-stat"><span>Views totais</span><span class="lang-val">83K</span></div>
+          <div class="lang-stat"><span>Vídeos (≤ 30d)</span><span class="lang-val">2</span></div>
+          <div class="lang-stat"><span>Canais únicos</span><span class="lang-val">2</span></div>
+          <div class="lang-stat"><span>% das views totais</span><span class="lang-val">19%</span></div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-title">Español 🇪🇸</div>
+          <div class="lang-stat"><span>Views totais</span><span class="lang-val">350K</span></div>
+          <div class="lang-stat"><span>Vídeos (≤ 30d)</span><span class="lang-val">5</span></div>
+          <div class="lang-stat"><span>Canais únicos</span><span class="lang-val">4</span></div>
+          <div class="lang-stat"><span>% das views totais</span><span class="lang-val">81%</span></div>
+        </div></div>
+</div>
+
+
+<div class="section">
+  <h2>🚀 Top Outliers — Temas Validados em Canais Pequenos (Views ÷ Inscritos ≥ 1.5x)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Vídeo</th><th>Canal</th><th>Outlier</th><th>Views</th><th>Velocidade</th><th>Idade</th><th>Subnicho</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="rk">1</td>
+          <td><a href="https://youtube.com/watch?v=6tKsD4L_T7g" target="_blank" class="vlink">
+            <img src="https://i.ytimg.com/vi/6tKsD4L_T7g/mqdefault.jpg" class="thumb" onerror="this.style.display='none'">
+            EL ICEBERG DE LOS MISTERIOS DE LA BIBLIA
+          </a></td>
+          <td><a href="https://youtube.com/channel/UC98AJRcAQ-uj5PZ3pyj9d2A" target="_blank" class="clink">Saber de más</a>
+            <div class="cage">28d de vida · 146 inscritos · 🇪🇸</div></td>
+          <td class="num"><span class="out-badge hot">🚀 163.1x</span></td>
+          <td class="num">24K</td>
+          <td class="num spd">⚡ 1K/dia</td>
+          <td><span class="age-pill">17d atrás</span></td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+        </tr>
+        <tr>
+          <td class="rk">2</td>
+          <td><a href="https://youtube.com/watch?v=AUm7cJ-_Ag8" target="_blank" class="vlink">
+            <img src="https://i.ytimg.com/vi/AUm7cJ-_Ag8/mqdefault.jpg" class="thumb" onerror="this.style.display='none'">
+            30 Mysteries in the Bible No One Can Explain
+          </a></td>
+          <td><a href="https://youtube.com/channel/UCXjXoTljhcogUjZ_fexavwA" target="_blank" class="clink">Gary Tissiera</a>
+            <div class="cage">23d de vida · 160 inscritos · 🇺🇸</div></td>
+          <td class="num"><span class="out-badge hot">🚀 154.0x</span></td>
+          <td class="num">25K</td>
+          <td class="num spd">⚡ 5K/dia</td>
+          <td><span class="age-pill">5d atrás</span></td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+        </tr>
+        <tr>
+          <td class="rk">3</td>
+          <td><a href="https://youtube.com/watch?v=w1B4RaiPq2E" target="_blank" class="vlink">
+            <img src="https://i.ytimg.com/vi/w1B4RaiPq2E/mqdefault.jpg" class="thumb" onerror="this.style.display='none'">
+            El Iceberg de los Misterios más Oscuros de Dios que te Dej…
+          </a></td>
+          <td><a href="https://youtube.com/channel/UCjZptJmh8OX0heQfU1aHebg" target="_blank" class="clink">Más Allá de la Realidad</a>
+            <div class="cage">148d de vida · 13K inscritos · 🇪🇸</div></td>
+          <td class="num"><span class="out-badge hot">🚀 15.6x</span></td>
+          <td class="num">197K</td>
+          <td class="num spd">⚡ 9K/dia</td>
+          <td><span class="age-pill">22d atrás</span></td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+        </tr>
+        <tr>
+          <td class="rk">4</td>
+          <td><a href="https://youtube.com/watch?v=3DZ1JCG1zoE" target="_blank" class="vlink">
+            <img src="https://i.ytimg.com/vi/3DZ1JCG1zoE/mqdefault.jpg" class="thumb" onerror="this.style.display='none'">
+            El Iceberg de los Misterios de los Anunnaki que te Dejará …
+          </a></td>
+          <td><a href="https://youtube.com/channel/UCrRzTnZQjVBLtmv1iS9aqUg" target="_blank" class="clink">Secretos del Abismo</a>
+            <div class="cage">50d de vida · 7K inscritos · 🇪🇸</div></td>
+          <td class="num"><span class="out-badge hot">🚀 12.4x</span></td>
+          <td class="num">88K</td>
+          <td class="num spd">⚡ 3K/dia</td>
+          <td><span class="age-pill">29d atrás</span></td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+        </tr>
+        <tr>
+          <td class="rk">5</td>
+          <td><a href="https://youtube.com/watch?v=Y5FQHmYBCH4" target="_blank" class="vlink">
+            <img src="https://i.ytimg.com/vi/Y5FQHmYBCH4/mqdefault.jpg" class="thumb" onerror="this.style.display='none'">
+            ¿Existió realmente Juan Diego? La polémica que dividió a l…
+          </a></td>
+          <td><a href="https://youtube.com/channel/UC4L2PbRv31jTkD1BsjUO1Jw" target="_blank" class="clink">Misterios en la Biblia</a>
+            <div class="cage">30d de vida · 2K inscritos · 🇪🇸</div></td>
+          <td class="num"><span class="out-badge hot">🚀 8.5x</span></td>
+          <td class="num">21K</td>
+          <td class="num spd">⚡ 752/dia</td>
+          <td><span class="age-pill">28d atrás</span></td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+        </tr>
+        <tr>
+          <td class="rk">6</td>
+          <td><a href="https://youtube.com/watch?v=dL-HyxhJysc" target="_blank" class="vlink">
+            <img src="https://i.ytimg.com/vi/dL-HyxhJysc/mqdefault.jpg" class="thumb" onerror="this.style.display='none'">
+            Los 10 Secretos más Oscuros de Jesucristo que Pocos Conoce…
+          </a></td>
+          <td><a href="https://youtube.com/channel/UCjZptJmh8OX0heQfU1aHebg" target="_blank" class="clink">Más Allá de la Realidad</a>
+            <div class="cage">148d de vida · 13K inscritos · 🇪🇸</div></td>
+          <td class="num"><span class="out-badge good">🔥 1.7x</span></td>
+          <td class="num">21K</td>
+          <td class="num spd">⚡ 3K/dia</td>
+          <td><span class="age-pill">8d atrás</span></td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+        </tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <h2>🎯 Oportunidades por Subnicho</h2>
+  <div class="opp-grid">
+        <div class="opp-card high">
+          <div class="opp-score-badge">74</div>
+          <div class="opp-niche">✝️ Jesus & Vida Histórica</div>
+          <span class="opp-label">🟢 ALTA OPORTUNIDADE</span>
+          <div class="opp-row"><span class="opp-key">👁 Views totais</span><span class="opp-val">58K</span></div>
+          <div class="opp-row"><span class="opp-key">📹 Vídeos (≤ 30d)</span><span class="opp-val">1</span></div>
+          <div class="opp-row"><span class="opp-key">📢 Canais jovens</span><span class="opp-val">1</span></div>
+          <div class="opp-row"><span class="opp-key">⚡ Velocidade média</span><span class="opp-val">15K/dia</span></div>
+          <div class="opp-row"><span class="opp-key">🤖 Compat. dark</span><span class="opp-val">97/100</span></div>
+          <div class="opp-format">🎬 Formato sugerido: Cenas históricas cinematográficas + fontes romanas/judaicas + narração</div>
+          <div class="opp-format" style="margin-top:.4rem">⚡ Mais rápido: <a href="https://youtube.com/watch?v=EKuYDL7GXko" target="_blank" style="color:var(--accent2)">The Entire History of JESUS in 56 minutes…</a></div>
+          <div class="opp-lang-bar">
+            <div class="opp-lang-row">
+              <span style="width:90px">🇧🇷 Português</span>
+              <div class="opp-bar-bg"><div class="opp-bar-fill" style="width:0%"></div></div>
+              <span style="width:55px;text-align:right">0</span>
+            </div>
+            <div class="opp-lang-row">
+              <span style="width:90px">🇺🇸 English</span>
+              <div class="opp-bar-bg"><div class="opp-bar-fill" style="width:100%"></div></div>
+              <span style="width:55px;text-align:right">58K</span>
+            </div>
+            <div class="opp-lang-row">
+              <span style="width:90px">🇪🇸 Español</span>
+              <div class="opp-bar-bg"><div class="opp-bar-fill" style="width:0%"></div></div>
+              <span style="width:55px;text-align:right">0</span>
+            </div></div>
+        </div>
+        <div class="opp-card mid">
+          <div class="opp-score-badge">60</div>
+          <div class="opp-niche">📜 Mistérios & Livros Ocultos</div>
+          <span class="opp-label">🟡 OPORTUNIDADE MÉDIA</span>
+          <div class="opp-row"><span class="opp-key">👁 Views totais</span><span class="opp-val">375K</span></div>
+          <div class="opp-row"><span class="opp-key">📹 Vídeos (≤ 30d)</span><span class="opp-val">6</span></div>
+          <div class="opp-row"><span class="opp-key">📢 Canais jovens</span><span class="opp-val">5</span></div>
+          <div class="opp-row"><span class="opp-key">⚡ Velocidade média</span><span class="opp-val">4K/dia</span></div>
+          <div class="opp-row"><span class="opp-key">🤖 Compat. dark</span><span class="opp-val">98/100</span></div>
+          <div class="opp-format">🎬 Formato sugerido: Pergaminhos animados + arte épica sombria + narração investigativa</div>
+          <div class="opp-format" style="margin-top:.4rem">⚡ Mais rápido: <a href="https://youtube.com/watch?v=w1B4RaiPq2E" target="_blank" style="color:var(--accent2)">El Iceberg de los Misterios más Oscuros de Dios …</a></div>
+          <div class="opp-lang-bar">
+            <div class="opp-lang-row">
+              <span style="width:90px">🇧🇷 Português</span>
+              <div class="opp-bar-bg"><div class="opp-bar-fill" style="width:0%"></div></div>
+              <span style="width:55px;text-align:right">0</span>
+            </div>
+            <div class="opp-lang-row">
+              <span style="width:90px">🇺🇸 English</span>
+              <div class="opp-bar-bg"><div class="opp-bar-fill" style="width:7%"></div></div>
+              <span style="width:55px;text-align:right">25K</span>
+            </div>
+            <div class="opp-lang-row">
+              <span style="width:90px">🇪🇸 Español</span>
+              <div class="opp-bar-bg"><div class="opp-bar-fill" style="width:100%"></div></div>
+              <span style="width:55px;text-align:right">350K</span>
+            </div></div>
+        </div></div>
+</div>
+
+<div class="section">
+  <h2>📊 Ranking por Subnicho</h2>
+  <div class="niche-grid">
+        <div class="niche-card top">
+          <div class="niche-rank">🥇</div>
+          <div class="niche-info">
+            <div class="niche-name">📜 Mistérios & Livros Ocultos <small style="color:var(--muted);font-weight:400;font-size:.75rem">— opp. 60/100</small></div>
+            <div class="niche-stats">
+              <span class="pill v">👁 375K</span>
+              <span class="pill">📹 6 vídeos</span>
+              <span class="pill">📢 5 canais</span>
+              <span class="pill s">⚡ 4K/dia</span>
+            </div>
+            <div class="lang-pills"><span class="lang-pill">🇺🇸 25K views</span><span class="lang-pill">🇪🇸 350K views</span></div>
+            <div class="top-hint">⚡ <a href="https://youtube.com/watch?v=w1B4RaiPq2E" target="_blank">El Iceberg de los Misterios más Oscuros de Dios que te Dejará Sin…</a></div>
+          </div>
+        </div>
+        <div class="niche-card top">
+          <div class="niche-rank">🥈</div>
+          <div class="niche-info">
+            <div class="niche-name">✝️ Jesus & Vida Histórica <small style="color:var(--muted);font-weight:400;font-size:.75rem">— opp. 74/100</small></div>
+            <div class="niche-stats">
+              <span class="pill v">👁 58K</span>
+              <span class="pill">📹 1 vídeos</span>
+              <span class="pill">📢 1 canais</span>
+              <span class="pill s">⚡ 15K/dia</span>
+            </div>
+            <div class="lang-pills"><span class="lang-pill">🇺🇸 58K views</span></div>
+            <div class="top-hint">⚡ <a href="https://youtube.com/watch?v=EKuYDL7GXko" target="_blank">The Entire History of JESUS in 56 minutes…</a></div>
+          </div>
+        </div></div>
+</div>
+
+<div class="section">
+  <h2>📢 Top 30 Canais Jovens (ordenado por velocidade)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Canal</th><th>Vídeos</th><th>Views totais</th><th>Velocidade média</th><th>Maior Outlier</th><th>Subnicho</th><th>Inscritos</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="rk">1</td>
+          <td><a href="https://youtube.com/channel/UC2YHYn047fkAob8Od3leQjw" target="_blank" class="clink">Ethos</a>
+            <div class="cage">82 dias de vida · 🇺🇸</div></td>
+          <td class="num">1</td>
+          <td class="num">58K</td>
+          <td class="num spd">⚡ 15K/dia</td>
+          <td class="num"><span class="out-badge good">🔥 1.3x</span></td>
+          <td><span class="nbadge">Jesus & Vida Histórica</span></td>
+          <td class="num">44K</td>
+        </tr>
+        <tr>
+          <td class="rk">2</td>
+          <td><a href="https://youtube.com/channel/UCjZptJmh8OX0heQfU1aHebg" target="_blank" class="clink">Más Allá de la Realidad</a>
+            <div class="cage">148 dias de vida · 🇪🇸</div></td>
+          <td class="num">2</td>
+          <td class="num">218K</td>
+          <td class="num spd">⚡ 6K/dia</td>
+          <td class="num"><span class="out-badge hot">🚀 15.6x</span></td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+          <td class="num">13K</td>
+        </tr>
+        <tr>
+          <td class="rk">3</td>
+          <td><a href="https://youtube.com/channel/UCXjXoTljhcogUjZ_fexavwA" target="_blank" class="clink">Gary Tissiera</a>
+            <div class="cage">23 dias de vida · 🇺🇸</div></td>
+          <td class="num">1</td>
+          <td class="num">25K</td>
+          <td class="num spd">⚡ 5K/dia</td>
+          <td class="num"><span class="out-badge hot">🚀 154.0x</span></td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+          <td class="num">160</td>
+        </tr>
+        <tr>
+          <td class="rk">4</td>
+          <td><a href="https://youtube.com/channel/UCrRzTnZQjVBLtmv1iS9aqUg" target="_blank" class="clink">Secretos del Abismo</a>
+            <div class="cage">50 dias de vida · 🇪🇸</div></td>
+          <td class="num">1</td>
+          <td class="num">88K</td>
+          <td class="num spd">⚡ 3K/dia</td>
+          <td class="num"><span class="out-badge hot">🚀 12.4x</span></td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+          <td class="num">7K</td>
+        </tr>
+        <tr>
+          <td class="rk">5</td>
+          <td><a href="https://youtube.com/channel/UC98AJRcAQ-uj5PZ3pyj9d2A" target="_blank" class="clink">Saber de más</a>
+            <div class="cage">28 dias de vida · 🇪🇸</div></td>
+          <td class="num">1</td>
+          <td class="num">24K</td>
+          <td class="num spd">⚡ 1K/dia</td>
+          <td class="num"><span class="out-badge hot">🚀 163.1x</span></td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+          <td class="num">146</td>
+        </tr>
+        <tr>
+          <td class="rk">6</td>
+          <td><a href="https://youtube.com/channel/UC4L2PbRv31jTkD1BsjUO1Jw" target="_blank" class="clink">Misterios en la Biblia</a>
+            <div class="cage">30 dias de vida · 🇪🇸</div></td>
+          <td class="num">1</td>
+          <td class="num">21K</td>
+          <td class="num spd">⚡ 752/dia</td>
+          <td class="num"><span class="out-badge hot">🚀 8.5x</span></td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+          <td class="num">2K</td>
+        </tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <h2>⚡ Top 150 Vídeos Explicativos Mais Rápidos (≤ 30 dias · ≥ 8 min)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Vídeo</th><th>Canal</th><th>Velocidade</th><th>Outlier</th><th>Views</th><th>Postado</th><th>Duração</th><th>Subnicho</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="rk">1</td>
+          <td><a href="https://youtube.com/watch?v=EKuYDL7GXko" target="_blank" class="vlink">
+            <img src="https://i.ytimg.com/vi/EKuYDL7GXko/mqdefault.jpg" class="thumb" onerror="this.style.display='none'">
+            The Entire History of JESUS in 56 minutes
+          </a></td>
+          <td><a href="https://youtube.com/channel/UC2YHYn047fkAob8Od3leQjw" target="_blank" class="clink">Ethos</a>
+            <div class="cage">82d de canal · 🇺🇸</div></td>
+          <td class="num spd">⚡ 15K/dia</td>
+          <td class="num"><span class="out-badge good">🔥 1.3x</span></td>
+          <td class="num">58K</td>
+          <td><span class="age-pill">4d atrás</span></td>
+          <td class="num">56m43s</td>
+          <td><span class="nbadge">Jesus & Vida Histórica</span></td>
+        </tr>
+        <tr>
+          <td class="rk">2</td>
+          <td><a href="https://youtube.com/watch?v=w1B4RaiPq2E" target="_blank" class="vlink">
+            <img src="https://i.ytimg.com/vi/w1B4RaiPq2E/mqdefault.jpg" class="thumb" onerror="this.style.display='none'">
+            El Iceberg de los Misterios más Oscuros de Dios que te D…
+          </a></td>
+          <td><a href="https://youtube.com/channel/UCjZptJmh8OX0heQfU1aHebg" target="_blank" class="clink">Más Allá de la Realidad</a>
+            <div class="cage">148d de canal · 🇪🇸</div></td>
+          <td class="num spd">⚡ 9K/dia</td>
+          <td class="num"><span class="out-badge hot">🚀 15.6x</span></td>
+          <td class="num">197K</td>
+          <td><span class="age-pill">22d atrás</span></td>
+          <td class="num">29m22s</td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+        </tr>
+        <tr>
+          <td class="rk">3</td>
+          <td><a href="https://youtube.com/watch?v=AUm7cJ-_Ag8" target="_blank" class="vlink">
+            <img src="https://i.ytimg.com/vi/AUm7cJ-_Ag8/mqdefault.jpg" class="thumb" onerror="this.style.display='none'">
+            30 Mysteries in the Bible No One Can Explain
+          </a></td>
+          <td><a href="https://youtube.com/channel/UCXjXoTljhcogUjZ_fexavwA" target="_blank" class="clink">Gary Tissiera</a>
+            <div class="cage">23d de canal · 🇺🇸</div></td>
+          <td class="num spd">⚡ 5K/dia</td>
+          <td class="num"><span class="out-badge hot">🚀 154.0x</span></td>
+          <td class="num">25K</td>
+          <td><span class="age-pill">5d atrás</span></td>
+          <td class="num">2h49m</td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+        </tr>
+        <tr>
+          <td class="rk">4</td>
+          <td><a href="https://youtube.com/watch?v=3DZ1JCG1zoE" target="_blank" class="vlink">
+            <img src="https://i.ytimg.com/vi/3DZ1JCG1zoE/mqdefault.jpg" class="thumb" onerror="this.style.display='none'">
+            El Iceberg de los Misterios de los Anunnaki que te Dejar…
+          </a></td>
+          <td><a href="https://youtube.com/channel/UCrRzTnZQjVBLtmv1iS9aqUg" target="_blank" class="clink">Secretos del Abismo</a>
+            <div class="cage">50d de canal · 🇪🇸</div></td>
+          <td class="num spd">⚡ 3K/dia</td>
+          <td class="num"><span class="out-badge hot">🚀 12.4x</span></td>
+          <td class="num">88K</td>
+          <td><span class="age-pill">29d atrás</span></td>
+          <td class="num">1h13m</td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+        </tr>
+        <tr>
+          <td class="rk">5</td>
+          <td><a href="https://youtube.com/watch?v=dL-HyxhJysc" target="_blank" class="vlink">
+            <img src="https://i.ytimg.com/vi/dL-HyxhJysc/mqdefault.jpg" class="thumb" onerror="this.style.display='none'">
+            Los 10 Secretos más Oscuros de Jesucristo que Pocos Cono…
+          </a></td>
+          <td><a href="https://youtube.com/channel/UCjZptJmh8OX0heQfU1aHebg" target="_blank" class="clink">Más Allá de la Realidad</a>
+            <div class="cage">148d de canal · 🇪🇸</div></td>
+          <td class="num spd">⚡ 3K/dia</td>
+          <td class="num"><span class="out-badge good">🔥 1.7x</span></td>
+          <td class="num">21K</td>
+          <td><span class="age-pill">8d atrás</span></td>
+          <td class="num">36m21s</td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+        </tr>
+        <tr>
+          <td class="rk">6</td>
+          <td><a href="https://youtube.com/watch?v=6tKsD4L_T7g" target="_blank" class="vlink">
+            <img src="https://i.ytimg.com/vi/6tKsD4L_T7g/mqdefault.jpg" class="thumb" onerror="this.style.display='none'">
+            EL ICEBERG DE LOS MISTERIOS DE LA BIBLIA
+          </a></td>
+          <td><a href="https://youtube.com/channel/UC98AJRcAQ-uj5PZ3pyj9d2A" target="_blank" class="clink">Saber de más</a>
+            <div class="cage">28d de canal · 🇪🇸</div></td>
+          <td class="num spd">⚡ 1K/dia</td>
+          <td class="num"><span class="out-badge hot">🚀 163.1x</span></td>
+          <td class="num">24K</td>
+          <td><span class="age-pill">17d atrás</span></td>
+          <td class="num">26m53s</td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+        </tr>
+        <tr>
+          <td class="rk">7</td>
+          <td><a href="https://youtube.com/watch?v=Y5FQHmYBCH4" target="_blank" class="vlink">
+            <img src="https://i.ytimg.com/vi/Y5FQHmYBCH4/mqdefault.jpg" class="thumb" onerror="this.style.display='none'">
+            ¿Existió realmente Juan Diego? La polémica que dividió a…
+          </a></td>
+          <td><a href="https://youtube.com/channel/UC4L2PbRv31jTkD1BsjUO1Jw" target="_blank" class="clink">Misterios en la Biblia</a>
+            <div class="cage">30d de canal · 🇪🇸</div></td>
+          <td class="num spd">⚡ 752/dia</td>
+          <td class="num"><span class="out-badge hot">🚀 8.5x</span></td>
+          <td class="num">21K</td>
+          <td><span class="age-pill">28d atrás</span></td>
+          <td class="num">58m59s</td>
+          <td><span class="nbadge">Mistérios & Livros Ocultos</span></td>
+        </tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="footer">
+  Viral Finder Bíblia · YouTube Data API v3 · Canal ≤ 180d · Vídeo ≤ 30d · ≥ 8 min · ≥ 15k views · ≥ 500/dia · PT + EN + ES
+</div>
+</body>
+</html>
